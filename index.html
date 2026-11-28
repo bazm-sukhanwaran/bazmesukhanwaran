@@ -810,7 +810,21 @@ ${data.poem}
 
   window.open(url, "_blank");
 }
+
+  
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://gmlhoawpcugpmtumxafj.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj";
+
+const { createClient } = window.supabase;
+
+window.db = createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
+
 
 </body>
 </html>
