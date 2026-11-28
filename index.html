@@ -18,8 +18,10 @@
   --muted: #6b7772;
   --line: #e8e1d5;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--cream);
@@ -27,8 +29,11 @@ body {
   font-family: "Noto Nastaliq Urdu", serif;
   line-height: 2;
 }
+
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font-family: inherit; }
+
+/* اوپر کا مینو */
 
 .topbar {
   background: #042b27;
@@ -38,6 +43,7 @@ button, input, textarea { font-family: inherit; }
   top: 0;
   z-index: 100;
 }
+
 .nav {
   max-width: 1200px;
   margin: auto;
@@ -47,19 +53,24 @@ button, input, textarea { font-family: inherit; }
   justify-content: space-between;
   gap: 15px;
 }
+
 .brand {
   color: #f2d39a;
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .brand strong { font-size: 25px; }
+
 .brand small {
   display: block;
   color: #e8dfce;
   font-size: 11px;
 }
+
 .feather { font-size: 35px; }
+
 .menu-toggle {
   display: none;
   background: transparent;
@@ -70,13 +81,17 @@ button, input, textarea { font-family: inherit; }
   font-size: 22px;
   cursor: pointer;
 }
+
 .navlinks {
   display: flex;
   align-items: center;
   gap: 20px;
   font-size: 14px;
 }
+
 .navlinks a:hover { color: var(--gold); }
+
+/* مرکزی تعارف */
 
 .hero {
   background: linear-gradient(120deg, #042b27, #0d5147);
@@ -84,12 +99,18 @@ button, input, textarea { font-family: inherit; }
   padding: 45px 20px;
   text-align: center;
 }
+
 .hero h1 {
   color: #f3d49b;
   font-size: clamp(30px, 5vw, 55px);
   margin: 0;
 }
-.hero p { font-size: 16px; margin: 8px 0 18px; }
+
+.hero p {
+  font-size: 16px;
+  margin: 8px 0 18px;
+}
+
 .search {
   max-width: 600px;
   margin: auto;
@@ -99,6 +120,7 @@ button, input, textarea { font-family: inherit; }
   overflow: hidden;
   border: 2px solid var(--gold);
 }
+
 .search input {
   min-width: 0;
   flex: 1;
@@ -107,6 +129,7 @@ button, input, textarea { font-family: inherit; }
   padding: 10px 16px;
   font-family: inherit;
 }
+
 .search button {
   border: 0;
   padding: 8px 20px;
@@ -114,12 +137,16 @@ button, input, textarea { font-family: inherit; }
   color: white;
   cursor: pointer;
 }
+
+/* مرکزی حصہ */
+
 .container {
   max-width: 1200px;
   width: 100%;
   margin: auto;
   padding: 25px 18px;
 }
+
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -127,7 +154,10 @@ button, input, textarea { font-family: inherit; }
   border-bottom: 2px solid var(--line);
   margin-bottom: 20px;
 }
+
 .section-head h2 { font-size: 24px; }
+
+/* شعرا کے کارڈ */
 
 .poet-grid {
   display: grid;
@@ -136,6 +166,7 @@ button, input, textarea { font-family: inherit; }
   width: 100%;
   align-items: stretch;
 }
+
 .poet-card {
   min-width: 0;
   overflow: hidden;
@@ -147,18 +178,21 @@ button, input, textarea { font-family: inherit; }
   flex-direction: column;
   box-shadow: 0 4px 15px #102b2510;
 }
+
 .poet-avatar {
   width: 100%;
   height: 200px;
   overflow: hidden;
   background: #edf3ef;
 }
+
 .poet-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .poet-info {
   padding: 12px 10px 16px;
   display: flex;
@@ -166,8 +200,18 @@ button, input, textarea { font-family: inherit; }
   align-items: center;
   flex: 1;
 }
-.poet-info h3 { font-size: 22px; margin: 0 0 3px; }
-.poet-info p { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+
+.poet-info h3 {
+  font-size: 22px;
+  margin: 0 0 3px;
+}
+
+.poet-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
 .btn {
   display: inline-block;
   background: var(--green2);
@@ -179,22 +223,40 @@ button, input, textarea { font-family: inherit; }
   cursor: pointer;
   margin-top: auto;
 }
+
 .btn:hover { background: var(--green); }
+
+/* شاعری کے کارڈ */
 
 .poetry-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+
 .poetry-card {
   background: white;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 15px;
 }
-.poetry-card h3 { font-size: 19px; margin: 5px 0; }
-.poetry-card p { white-space: pre-line; line-height: 2.3; }
-.poetry-card .type { color: #a97832; font-size: 13px; }
+
+.poetry-card h3 {
+  font-size: 19px;
+  margin: 5px 0;
+}
+
+.poetry-card p {
+  white-space: pre-line;
+  line-height: 2.3;
+}
+
+.poetry-card .type {
+  color: #a97832;
+  font-size: 13px;
+}
+
+/* کلام بھیجنے کا حصہ */
 
 .submit-box {
   background: var(--green);
@@ -203,7 +265,12 @@ button, input, textarea { font-family: inherit; }
   padding: 20px;
   margin-top: 25px;
 }
-.submit-box h3 { color: #f0ce8d; margin-top: 0; }
+
+.submit-box h3 {
+  color: #f0ce8d;
+  margin-top: 0;
+}
+
 .open-takhleeq {
   display: inline-block;
   border: 1px solid var(--gold);
@@ -214,52 +281,14 @@ button, input, textarea { font-family: inherit; }
   font-size: 16px;
   cursor: pointer;
 }
+
 .open-takhleeq:hover {
   background: var(--gold);
   color: #042b27;
 }
 
-/* اکاؤنٹ فارم */
-.auth-box {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 20px;
-  margin: 20px 0;
-  text-align: center;
-}
-.auth-box h2 { color: var(--green); font-size: 22px; }
-.auth-box input {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 16px;
-}
-.auth-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-.auth-buttons button {
-  background: var(--green2);
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 9px 16px;
-  cursor: pointer;
-  font-size: 15px;
-}
-#authMessage {
-  color: var(--green);
-  overflow-wrap: anywhere;
-}
+/* تخلیق فارم پاپ اَپ */
 
-/* تخلیق فارم */
 .takhleeq-overlay {
   display: none;
   position: fixed;
@@ -271,6 +300,7 @@ button, input, textarea { font-family: inherit; }
   justify-content: center;
   padding: 15px;
 }
+
 .takhleeq-box {
   background: #fff;
   width: 100%;
@@ -280,6 +310,7 @@ button, input, textarea { font-family: inherit; }
   border-radius: 20px;
   color: #650000;
 }
+
 .takhleeq-header {
   display: flex;
   justify-content: space-between;
@@ -287,7 +318,12 @@ button, input, textarea { font-family: inherit; }
   padding: 20px 30px;
   border-bottom: 1px solid #eee;
 }
-.takhleeq-header h2 { color: #333; margin: 0; }
+
+.takhleeq-header h2 {
+  color: #333;
+  margin: 0;
+}
+
 .takhleeq-header button {
   font-size: 25px;
   cursor: pointer;
@@ -297,13 +333,16 @@ button, input, textarea { font-family: inherit; }
   width: 40px;
   height: 40px;
 }
+
 .takhleeq-content { padding: 30px 35px; }
+
 .takhleeq-content label {
   display: block;
   font-size: 17px;
   font-weight: bold;
   margin-bottom: 10px;
 }
+
 .takhleeq-content input,
 .takhleeq-content textarea {
   width: 100%;
@@ -315,12 +354,14 @@ button, input, textarea { font-family: inherit; }
   font-size: 17px;
   margin-bottom: 22px;
 }
+
 .takhleeq-content textarea {
   min-height: 220px;
   resize: vertical;
   text-align: right;
   direction: rtl;
 }
+
 .language-heading {
   display: flex;
   justify-content: space-between;
@@ -328,11 +369,13 @@ button, input, textarea { font-family: inherit; }
   gap: 10px;
   flex-wrap: wrap;
 }
+
 .language-buttons {
   display: flex;
   gap: 7px;
   margin-bottom: 10px;
 }
+
 .language-buttons button {
   border: 1px solid #ddd;
   background: white;
@@ -341,11 +384,17 @@ button, input, textarea { font-family: inherit; }
   padding: 5px 12px;
   cursor: pointer;
 }
+
 .language-buttons button.active {
   background: #650000;
   color: white;
 }
-.takhleeq-actions { display: flex; gap: 12px; }
+
+.takhleeq-actions {
+  display: flex;
+  gap: 12px;
+}
+
 .takhleeq-actions button {
   flex: 1;
   min-height: 75px;
@@ -356,8 +405,10 @@ button, input, textarea { font-family: inherit; }
   cursor: pointer;
   padding: 12px;
 }
+
 .save-diary { background: #2e5d78; }
 .send-approval { background: #650000; }
+
 .takhleeq-note {
   text-align: center;
   color: #999;
@@ -365,6 +416,8 @@ button, input, textarea { font-family: inherit; }
   margin: 0 20px 20px;
   font-size: 13px;
 }
+
+/* فٹر */
 
 footer {
   background: #042b27;
@@ -374,17 +427,30 @@ footer {
   margin-top: 30px;
 }
 
+/* ٹیبلٹ */
+
 @media (max-width: 900px) {
-  .poet-grid, .poetry-grid {
+  .poet-grid,
+  .poetry-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .poet-avatar { height: 210px; }
 }
+
+/* موبائل */
+
 @media (max-width: 600px) {
-  .nav { flex-wrap: wrap; padding: 8px 14px; }
+  .nav {
+    flex-wrap: wrap;
+    padding: 8px 14px;
+  }
+
   .brand strong { font-size: 19px; }
   .feather { font-size: 27px; }
+
   .menu-toggle { display: block; }
+
   .navlinks {
     display: none;
     width: 100%;
@@ -393,24 +459,40 @@ footer {
     gap: 8px;
     padding: 10px 0;
   }
+
   .navlinks.show { display: flex; }
+
   .hero { padding: 30px 12px; }
   .hero p { font-size: 14px; }
   .container { padding: 18px 12px; }
+
   .poet-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
   .poet-avatar { height: 180px; }
+
   .poet-info { padding: 8px 5px 12px; }
   .poet-info h3 { font-size: 17px; }
   .poet-info p { font-size: 11px; }
-  .btn { font-size: 12px; padding: 4px 10px; }
+
+  .btn {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
   .poetry-grid { grid-template-columns: 1fr; }
+
   .takhleeq-content { padding: 22px 16px; }
   .takhleeq-header { padding: 15px 18px; }
+
   .takhleeq-content textarea { min-height: 190px; }
-  .takhleeq-actions { flex-direction: column; }
+
+  .takhleeq-actions button {
+    font-size: 14px;
+    min-height: 75px;
+  }
 }
 </style>
 </head>
@@ -419,7 +501,11 @@ footer {
 
 <header class="topbar">
   <nav class="nav">
-    <button class="menu-toggle" id="menuToggle" aria-label="مینو کھولیں">☰</button>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="مینو کھولیں">
+      ☰
+    </button>
+
     <a class="brand" href="index.html">
       <span class="feather">🪶</span>
       <span>
@@ -427,13 +513,15 @@ footer {
         <small>اردو ادب کا آن لائن دیوان</small>
       </span>
     </a>
+
     <div class="navlinks" id="navlinks">
       <a href="index.html">صفحۂ اول</a>
       <a href="#poets">شعرا</a>
       <a href="#poetry">کلام</a>
       <a href="#submit">کلام بھیجیں</a>
-      <a href="#account">اکاؤنٹ</a>
+      <a href="login.html">Login / Account</a>
     </div>
+
   </nav>
 </header>
 
@@ -441,6 +529,7 @@ footer {
   <div class="container">
     <h1>بزمِ سخنوران</h1>
     <p>اردو شاعری اور ادب کا خوبصورت آن لائن دیوان</p>
+
     <form class="search" onsubmit="return false;">
       <input id="searchInput" type="search" placeholder="شاعر یا کلام تلاش کریں">
       <button type="button" onclick="searchPoets()">تلاش</button>
@@ -450,87 +539,97 @@ footer {
 
 <main class="container">
 
-<section class="auth-box" id="account">
-  <h2>اپنا اکاؤنٹ بنائیں یا Login کریں</h2>
-  <input type="email" id="authEmail" placeholder="اپنا Email لکھیے" autocomplete="email">
-  <input type="password" id="authPassword" placeholder="Password لکھیے" autocomplete="current-password">
-  <div class="auth-buttons">
-    <button type="button" onclick="registerUser()">نیا اکاؤنٹ بنائیں</button>
-    <button type="button" onclick="loginUser()">Login کریں</button>
-    <button type="button" onclick="logoutUser()">Logout</button>
-  </div>
-  <p id="authMessage">اکاؤنٹ کی حالت یہاں دکھائی دے گی۔</p>
-</section>
+  <section id="poets">
+    <div class="section-head">
+      <h2>منتخب شعرا</h2>
+    </div>
 
-<section id="poets">
-  <div class="section-head"><h2>منتخب شعرا</h2></div>
-  <div class="poet-grid" id="poetGrid">
+    <div class="poet-grid" id="poetGrid">
 
-    <article class="poet-card">
-      <div class="poet-avatar"><img src="images/galib.jpg" alt="مرزا غالب"></div>
-      <div class="poet-info">
-        <h3>مرزا غالب</h3>
-        <p>مرزا اسد اللہ خان غالب</p><p>دہلی</p>
-        <a class="btn" href="galib.html">کلام پڑھیے</a>
-      </div>
-    </article>
+      <article class="poet-card">
+        <div class="poet-avatar">
+          <img src="images/galib.jpg" alt="مرزا غالب">
+        </div>
+        <div class="poet-info">
+          <h3>مرزا غالب</h3>
+          <p>مرزا اسد اللہ خان غالب</p>
+          <p>دہلی</p>
+          <a class="btn" href="galib.html">کلام پڑھیے</a>
+        </div>
+      </article>
 
-    <article class="poet-card">
-      <div class="poet-avatar"><img src="images/alamaiqbal.jpg" alt="علامہ اقبال"></div>
-      <div class="poet-info">
-        <h3>اقبال</h3>
-        <p>علامہ محمد اقبال</p><p>سیالکوٹ، پاکستان</p>
-        <a class="btn" href="alama.html">کلام پڑھیے</a>
-      </div>
-    </article>
+      <article class="poet-card">
+        <div class="poet-avatar">
+          <img src="images/alamaiqbal.jpg" alt="علامہ اقبال">
+        </div>
+        <div class="poet-info">
+          <h3>اقبال</h3>
+          <p>علامہ محمد اقبال</p>
+          <p>سیالکوٹ، پاکستان</p>
+          <a class="btn" href="alama.html">کلام پڑھیے</a>
+        </div>
+      </article>
 
-    <article class="poet-card">
-      <div class="poet-avatar"><img src="images/faiz.jpg" alt="فیض احمد فیض"></div>
-      <div class="poet-info">
-        <h3>فیض احمد فیض</h3>
-        <p>1911 — 1984</p><p>اردو شاعر</p>
-        <a class="btn" href="faiz.html">تعارف اور کلام</a>
-      </div>
-    </article>
+      <article class="poet-card">
+        <div class="poet-avatar">
+          <img src="images/faiz.jpg" alt="فیض احمد فیض">
+        </div>
+        <div class="poet-info">
+          <h3>فیض احمد فیض</h3>
+          <p>1911 — 1984</p>
+          <p>اردو شاعر</p>
+          <a class="btn" href="faiz.html">تعارف اور کلام</a>
+        </div>
+      </article>
 
-    <article class="poet-card">
-      <div class="poet-avatar"><img src="images/zabih.jpg" alt="ذبیح"></div>
-      <div class="poet-info">
-        <h3>ذبیحؔ</h3>
-        <p>عبداللہ راشد شیخ</p><p>وجے پورہ، کرناٹک</p>
-        <a class="btn" href="zabih.html">کلام پڑھیے</a>
-      </div>
-    </article>
+      <article class="poet-card">
+        <div class="poet-avatar">
+          <img src="images/zabih.jpg" alt="ذبیح">
+        </div>
+        <div class="poet-info">
+          <h3>ذبیحؔ</h3>
+          <p>عبداللہ راشد شیخ</p>
+          <p>وجے پورہ، کرناٹک</p>
+          <a class="btn" href="zabih.html">کلام پڑھیے</a>
+        </div>
+      </article>
 
-  </div>
-</section>
+    </div>
+  </section>
 
-<section id="poetry" style="margin-top:35px">
-  <div class="section-head"><h2>منتخب کلام</h2></div>
-  <div class="poetry-grid">
-    <article class="poetry-card">
-      <span class="type">غزل</span>
-      <h3>پہلی غزل</h3>
-      <p>ہم نے ہنس کر اسے گزارا ہے
+  <section id="poetry" style="margin-top:35px">
+    <div class="section-head">
+      <h2>منتخب کلام</h2>
+    </div>
+
+    <div class="poetry-grid">
+
+      <article class="poetry-card">
+        <span class="type">غزل</span>
+        <h3>پہلی غزل</h3>
+        <p>ہم نے ہنس کر اسے گزارا ہے
 تیرا غم بھی تو اک سہارا ہے</p>
-      <a href="poetry.html" class="btn">مکمل غزل پڑھیے</a>
-    </article>
-    <article class="poetry-card">
-      <span class="type">تخلیق</span>
-      <h3>دوسری تخلیق</h3>
-      <p>یہاں اپنی پسندیدہ شاعری شامل کریں۔</p>
-      <a href="poetry.html" class="btn">مزید پڑھیے</a>
-    </article>
-  </div>
-</section>
+        <a href="poetry.html" class="btn">مکمل غزل پڑھیے</a>
+      </article>
 
-<section class="submit-box" id="submit">
-  <h3>اپنا کلام بزم میں شامل کروائیں</h3>
-  <p>اپنی غزل، نظم یا دوسری ادبی تخلیق ہمیں بھیجیے۔</p>
-  <button type="button" class="open-takhleeq" onclick="openTakhleeq()">
-    کلام بھیجنے کے لیے یہاں کلک کریں
-  </button>
-</section>
+      <article class="poetry-card">
+        <span class="type">تخلیق</span>
+        <h3>دوسری تخلیق</h3>
+        <p>یہاں اپنی پسندیدہ شاعری شامل کریں۔</p>
+        <a href="poetry.html" class="btn">مزید پڑھیے</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="submit-box" id="submit">
+    <h3>اپنا کلام بزم میں شامل کروائیں</h3>
+    <p>اپنی غزل، نظم یا دوسری ادبی تخلیق ہمیں بھیجیے۔</p>
+
+    <button type="button" class="open-takhleeq" onclick="openTakhleeq()">
+      کلام بھیجنے کے لیے یہاں کلک کریں
+    </button>
+  </section>
 
 </main>
 
@@ -540,18 +639,25 @@ footer {
   <small>© بزمِ سخنوران</small>
 </footer>
 
+<!-- تخلیق فارم -->
+
 <div id="takhleeqModal" class="takhleeq-overlay" onclick="overlayClose(event)">
+
   <div class="takhleeq-box">
+
     <div class="takhleeq-header">
       <h2>تخلیق ✍️</h2>
       <button type="button" onclick="closeTakhleeq()" aria-label="بند کریں">×</button>
     </div>
+
     <div class="takhleeq-content">
+
       <label for="poetName">آپ کا نام / تخلص</label>
       <input id="poetName" type="text" placeholder="اپنا نام یا تخلص لکھیے">
 
       <div class="language-heading">
         <label>شاعری کی زبان</label>
+
         <div class="language-buttons">
           <button type="button" class="active" onclick="setLanguage('Urdu',this)">اردو</button>
           <button type="button" onclick="setLanguage('Hindi',this)">हिन्दी</button>
@@ -562,29 +668,39 @@ footer {
       <textarea id="poemText" placeholder="اپنے دل کی بات یہاں لکھیے..."></textarea>
 
       <div class="takhleeq-actions">
-        <button type="button" class="save-diary" onclick="savePoem()">📖 Save to Diary</button>
-        <button type="button" class="send-approval" onclick="sendPoem()">🚀 Send for Approval</button>
+        <button type="button" class="save-diary" onclick="savePoem()">
+          📖 Save to Diary
+        </button>
+
+        <button type="button" class="send-approval" onclick="sendPoem()">
+          🚀 Send for Approval
+        </button>
       </div>
+
     </div>
+
     <p class="takhleeq-note">
       Save کرنے پر کلام اسی فون کے براؤزر میں محفوظ ہوگا۔
       WhatsApp کھلنے پر آپ خود پیغام بھیجیں گے۔
     </p>
+
   </div>
 </div>
 
-<!-- Supabase کی لائبریری، اپنے JavaScript سے پہلے لوڈ ہوگی -->
+<!-- Supabase لائبریری -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* Supabase کنکشن */
+/* Supabase کنکشن — صرف Publishable Key استعمال کریں */
 const SUPABASE_URL = "https://gmlhoawpcugpmtumxafj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj";
 
 const { createClient } = window.supabase;
+
 window.db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 /* موبائل مینو */
+
 const menuToggle = document.getElementById("menuToggle");
 const navlinks = document.getElementById("navlinks");
 
@@ -593,37 +709,49 @@ menuToggle.addEventListener("click", function() {
 });
 
 /* تلاش */
+
 function searchPoets() {
   const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
   document.querySelectorAll(".poet-card").forEach(function(card) {
     const text = card.innerText.toLowerCase();
     card.style.display = text.includes(query) ? "flex" : "none";
   });
 }
+
 document.getElementById("searchInput").addEventListener("input", searchPoets);
 
 /* تخلیق فارم */
+
 let selectedLanguage = "Urdu";
 
 function openTakhleeq() {
   document.getElementById("takhleeqModal").style.display = "flex";
   document.body.style.overflow = "hidden";
 }
+
 function closeTakhleeq() {
   document.getElementById("takhleeqModal").style.display = "none";
   document.body.style.overflow = "";
 }
+
 function overlayClose(event) {
-  if (event.target.id === "takhleeqModal") closeTakhleeq();
+  if (event.target.id === "takhleeqModal") {
+    closeTakhleeq();
+  }
 }
+
 function setLanguage(language, button) {
   selectedLanguage = language;
+
   document.querySelectorAll(".language-buttons button").forEach(function(btn) {
     btn.classList.remove("active");
   });
+
   button.classList.add("active");
 
   const textarea = document.getElementById("poemText");
+
   if (language === "English") {
     textarea.style.textAlign = "left";
     textarea.dir = "ltr";
@@ -636,6 +764,8 @@ function setLanguage(language, button) {
   }
 }
 
+/* کلام کی معلومات */
+
 function getPoemData() {
   const name = document.getElementById("poetName").value.trim();
   const poem = document.getElementById("poemText").value.trim();
@@ -644,28 +774,46 @@ function getPoemData() {
     alert("براہ کرم اپنا نام اور کلام ضرور لکھیے۔");
     return null;
   }
-  return { name, poem, language: selectedLanguage };
+
+  return {
+    name: name,
+    poem: poem,
+    language: selectedLanguage
+  };
 }
+
+/* فون میں محفوظ کرنا */
 
 function savePoem() {
   const data = getPoemData();
+
   if (!data) return;
 
   try {
     const diary = JSON.parse(localStorage.getItem("myPoetryDiary") || "[]");
-    diary.push({ ...data, date: new Date().toLocaleString() });
+
+    diary.push({
+      ...data,
+      date: new Date().toLocaleString()
+    });
+
     localStorage.setItem("myPoetryDiary", JSON.stringify(diary));
+
     alert("آپ کا کلام اس براؤزر میں محفوظ ہوگیا!");
   } catch (error) {
     alert("کلام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔");
   }
 }
 
+/* WhatsApp پر منظوری کے لیے بھیجنا */
+
 function sendPoem() {
   const data = getPoemData();
+
   if (!data) return;
 
   const adminNumber = "917975078705";
+
   const message = `السلام علیکم!
 بزمِ سخنوران کے لیے نیا کلام:
 
@@ -677,98 +825,11 @@ ${data.poem}
 
 براہ کرم اسے منظوری کے لیے ملاحظہ فرمائیں۔`;
 
-  const url = "https://wa.me/" + adminNumber + "?text=" + encodeURIComponent(message);
+  const url = "https://wa.me/" + adminNumber +
+              "?text=" + encodeURIComponent(message);
+
   window.open(url, "_blank");
 }
-
-/* Supabase اکاؤنٹ رجسٹریشن */
-async function registerUser() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
-
-  if (!email || !password) {
-    message.textContent = "Email اور Password لکھیے۔";
-    return;
-  }
-  if (password.length < 6) {
-    message.textContent = "Password کم از کم 6 حروف کا ہونا چاہیے۔";
-    return;
-  }
-
-  message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";
-
-  const { data, error } = await window.db.auth.signUp({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    message.textContent = "غلطی: " + error.message;
-    return;
-  }
-
-  message.textContent = data.session
-    ? "آپ کا اکاؤنٹ بن گیا اور Login ہوگیا!"
-    : "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک چیک کریں۔";
-}
-
-/* Login */
-async function loginUser() {
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
-
-  if (!email || !password) {
-    message.textContent = "Email اور Password لکھیے۔";
-    return;
-  }
-
-  message.textContent = "Login ہو رہا ہے...";
-
-  const { data, error } = await window.db.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    message.textContent = "غلطی: " + error.message;
-    return;
-  }
-
-  message.textContent = "خوش آمدید! آپ Login ہوگئے ہیں۔";
-}
-
-/* Logout */
-async function logoutUser() {
-  const { error } = await window.db.auth.signOut();
-  document.getElementById("authMessage").textContent =
-    error ? "غلطی: " + error.message : "آپ Logout ہوگئے ہیں۔";
-}
-
-/* Login کی حالت */
-async function updateAuthStatus() {
-  const { data, error } = await window.db.auth.getSession();
-  const message = document.getElementById("authMessage");
-
-  if (error) {
-    message.textContent = "اکاؤنٹ کی حالت معلوم نہیں ہو سکی۔";
-    return;
-  }
-
-  message.textContent = data.session
-    ? "آپ Login ہیں: " + data.session.user.email
-    : "آپ ابھی Login نہیں ہیں۔";
-}
-
-window.db.auth.onAuthStateChange(function(event, session) {
-  const message = document.getElementById("authMessage");
-  message.textContent = session
-    ? "آپ Login ہیں: " + session.user.email
-    : "آپ ابھی Login نہیں ہیں۔";
-});
-
-updateAuthStatus();
 </script>
 
 </body>
