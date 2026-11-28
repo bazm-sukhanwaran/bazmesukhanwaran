@@ -1,144 +1,120 @@
+<!DOCTYPE html>  <html lang="ur" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<title>Login | بزمِ سخنوران</title>  
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">  
+<style>  
+body {  
+  margin: 0;  
+  padding: 20px;  
+  background: #fbf7ef;  
+  color: #173a36;  
+  font-family: "Noto Nastaliq Urdu", serif;  
+}  
+.box {  
+  max-width: 430px;  
+  margin: 60px auto;  
+  padding: 25px;  
+  background: white;  
+  border: 1px solid #e8e1d5;  
+  border-radius: 16px;  
+  text-align: center;  
+}  
+h1 { color: #073b35; }  
+input {  
+  display: block;  
+  width: 100%;  
+  box-sizing: border-box;  
+  padding: 12px;  
+  margin: 14px 0;  
+  border: 1px solid #ddd;  
+  border-radius: 8px;  
+  font-size: 16px;  
+}  
+button {  
+  background: #0d5147;  
+  color: white;  
+  border: 0;  
+  border-radius: 8px;  
+  padding: 10px 18px;  
+  margin: 5px;  
+  cursor: pointer;  
+  font-family: inherit;  
+  font-size: 15px;  
+}  
+#message { overflow-wrap: anywhere; }  
+a { color: #0d5147; }  
+</style>  
+</head>  
+<body>  <div class="box">  
+  <h1>بزمِ سخنوران</h1>  
+  <h2>Login / نیا اکاؤنٹ</h2>    <input id="email" type="email" placeholder="اپنا Email لکھیے">  
+  <input id="password" type="password" placeholder="Password لکھیے">  <button onclick="register()">نیا اکاؤنٹ بنائیں</button>
+<button onclick="login()">Login کریں</button>
 
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login | بزمِ سخنوران</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-body {
-  margin: 0;
-  padding: 20px;
-  background: #fbf7ef;
-  color: #173a36;
-  font-family: "Noto Nastaliq Urdu", serif;
-}
-.box {
-  max-width: 430px;
-  margin: 60px auto;
-  padding: 25px;
-  background: white;
-  border: 1px solid #e8e1d5;
-  border-radius: 16px;
-  text-align: center;
-}
-h1 { color: #073b35; }
-input {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 14px 0;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  background: #0d5147;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 18px;
-  margin: 5px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 15px;
-}
-#message { overflow-wrap: anywhere; }
-a { color: #0d5147; }
-</style>
-</head>
-
-<body>
-<div class="box">
-  <h1>بزمِ سخنوران</h1>
-  <h2>Login / نیا اکاؤنٹ</h2>
-
-  <input id="email" type="email" placeholder="اپنا Email لکھیے">
-  <input id="password" type="password" placeholder="Password لکھیے">
-
-  <button onclick="register()">نیا اکاؤنٹ بنائیں</button>
-  <button onclick="login()">Login کریں</button>
-
-  <p id="message">اپنے اکاؤنٹ میں داخل ہوں۔</p>
-  <a href="index.html">واپس صفحۂ اول</a>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const db = window.supabase.createClient(
-  "https://gmlhoawpcugpmtumxafj.supabase.co",
-  "sb_publishable_jaCqCkvMuWe9Y1-iH3CfA_hZ5KUXxj"
-);
-
-const message = document.getElementById("message");
-
-// Login کے بعد واپس اسی صفحے پر جائیں
-function goBack() {
-  const params = new URLSearchParams(window.location.search);
-  const redirect = params.get("redirect");
-
-  if (redirect === "index.html") {
-    window.location.href = "index.html";
-  } else {
-    window.location.href = "dashboard.html";
-  }
-}
-
-async function register() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || password.length < 6) {
-    message.textContent = "درست Email اور کم از کم 6 حروف کا Password لکھیے۔";
-    return;
-  }
-
-  message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";
-
-  const { data, error } = await db.auth.signUp({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "غلطی: " + error.message;
-    return;
-  }
-
-  if (data.session) {
-    goBack();
-  } else {
-    message.textContent =
-      "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر یہاں واپس آکر Login کریں۔";
-  }
-}
-
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    message.textContent = "Email اور Password لکھیے۔";
-    return;
-  }
-
-  message.textContent = "Login ہو رہا ہے...";
-
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "غلطی: " + error.message;
-    return;
-  }
-
-  goBack();
-}
-</script>
-</body>
-</html>
+  <p id="message">اپنے اکاؤنٹ میں داخل ہوں۔</p>  
+  <a href="index.html">واپس صفحۂ اول</a>  
+</div>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script>  
+const db = window.supabase.createClient(  
+  "https://gmlhoawpcugpmtumxafj.supabase.co",  
+  "sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj"  
+);  
+  
+const message = document.getElementById("message");  
+  
+function goDashboard() {  
+  window.location.href = "dashboard.html";  
+}  
+  
+async function register() {  
+  const email = document.getElementById("email").value.trim();  
+  const password = document.getElementById("password").value;  
+  
+  if (!email || password.length < 6) {  
+    message.textContent = "درست Email اور کم از کم 6 حروف کا Password لکھیے۔";  
+    return;  
+  }  
+  
+  message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";  
+  
+  const { data, error } = await db.auth.signUp({ email, password });  
+  
+  if (error) {  
+    message.textContent = "غلطی: " + error.message;  
+    return;  
+  }  
+  
+  if (data.session) {  
+    goDashboard();  
+  } else {  
+    message.textContent = "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر Login کریں۔";  
+  }  
+}  
+  
+async function login() {  
+  const email = document.getElementById("email").value.trim();  
+  const password = document.getElementById("password").value;  
+  
+  if (!email || !password) {  
+    message.textContent = "Email اور Password لکھیے۔";  
+    return;  
+  }  
+  
+  message.textContent = "Login ہو رہا ہے...";  
+  
+  const { error } = await db.auth.signInWithPassword({  
+    email,  
+    password  
+  });  
+  
+  if (error) {  
+    message.textContent = "غلطی: " + error.message;  
+    return;  
+  }  
+  
+  goDashboard();  
+}  
+</script>  </body>  
+</html>  
+ تم ہی کر دو 
