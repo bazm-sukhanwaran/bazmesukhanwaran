@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login | بزمِ سخنوران</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #fbf7ef;
+  font-family: "Noto Nastaliq Urdu", serif;
+  color: #173a36;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border: 1px solid #e8e1d5;
+  border-radius: 20px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px #102b2510;
+}
+
+h1 {
+  color: #073b35;
+  font-size: 29px;
+  margin: 0 0 5px;
+}
+
+.subtitle {
+  color: #777;
+  margin: 0 0 25px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 15px 0;
+  border: 1px solid #e8e1d5;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: right;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #0d5147;
+  color: white;
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover { background: #073b35; }
+
+#message {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+  color: #0d5147;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 20px;
+  color: #0d5147;
+  text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+  <h1>بزمِ سخنوران</h1>
+  <p class="subtitle">اپنا اکاؤنٹ بنائیں یا Login کریں</p>
+
+  <input type="email" id="email"
+         placeholder="اپنا Email لکھیے">
+
+  <input type="password" id="password"
+         placeholder="اپنا Password لکھیے">
+
+  <button onclick="registerUser()">نیا اکاؤنٹ بنائیں</button>
+
+  <button onclick="loginUser()">Login کریں</button>
+
+  <p id="message">خوش آمدید!</p>
+
+  <a class="back" href="index.html">← ویب سائٹ پر واپس جائیں</a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://gmlhoawpcugpmtumxafj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const message = document.getElementById("message");
+
+async function registerUser() {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message.textContent = "Email اور Password لکھیے۔";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password کم از کم 6 حروف کا ہونا چاہیے۔";
+    return;
+  }
+
+  message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";
+
+  const { data, error } = await db.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    window.location.href = "index.html";
+  } else {
+    message.textContent =
+    "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر Login کریں۔";
+  }
+}
+
+async function loginUser() {
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message.textContent = "Email اور Password لکھیے۔";
+    return;
+  }
+
+  message.textContent = "Login ہو رہا ہے...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
