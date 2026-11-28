@@ -682,11 +682,19 @@ document.getElementById("searchInput").addEventListener("input", searchPoets);
   
 let selectedLanguage = "Urdu";  
   
-function openTakhleeq() {  
-  document.getElementById("takhleeqModal").style.display = "flex";  
-  document.body.style.overflow = "hidden";  
-}  
-  
+
+  async function openTakhleeq() {
+  const { data, error } = await window.db.auth.getSession();
+
+  if (error || !data.session) {
+    alert("کلام بھیجنے کے لیے پہلے Login کرنا ضروری ہے۔");
+    window.location.href = "login.html?redirect=index.html";
+    return;
+  }
+
+  document.getElementById("takhleeqModal").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
 function closeTakhleeq() {  
   document.getElementById("takhleeqModal").style.display = "none";  
   document.body.style.overflow = "";  
