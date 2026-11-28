@@ -8,161 +8,115 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
-
 body {
   margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 20px;
   background: #fbf7ef;
-  font-family: "Noto Nastaliq Urdu", serif;
   color: #173a36;
+  font-family: "Noto Nastaliq Urdu", serif;
 }
-
-.login-box {
-  width: 100%;
-  max-width: 480px;
+.box {
+  max-width: 430px;
+  margin: 60px auto;
+  padding: 25px;
   background: white;
   border: 1px solid #e8e1d5;
-  border-radius: 20px;
-  padding: 30px 24px;
+  border-radius: 16px;
   text-align: center;
-  box-shadow: 0 8px 30px #102b2510;
 }
-
-h1 {
-  color: #073b35;
-  font-size: 29px;
-  margin: 0 0 5px;
-}
-
-.subtitle {
-  color: #777;
-  margin: 0 0 25px;
-}
-
+h1 { color: #073b35; }
 input {
   display: block;
   width: 100%;
-  padding: 14px;
-  margin: 15px 0;
-  border: 1px solid #e8e1d5;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 16px;
-  text-align: right;
-}
-
-button {
-  width: 100%;
+  box-sizing: border-box;
   padding: 12px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 10px;
+  margin: 14px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
   background: #0d5147;
   color: white;
-  font-family: inherit;
-  font-size: 17px;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  margin: 5px;
   cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
 }
-
-button:hover { background: #073b35; }
-
-#message {
-  margin-top: 18px;
-  overflow-wrap: anywhere;
-  color: #0d5147;
-}
-
-.back {
-  display: inline-block;
-  margin-top: 20px;
-  color: #0d5147;
-  text-decoration: none;
-}
-
+#message { overflow-wrap: anywhere; }
+a { color: #0d5147; }
 </style>
 </head>
 
 <body>
-
-<div class="login-box">
-
+<div class="box">
   <h1>بزمِ سخنوران</h1>
-  <p class="subtitle">اپنا اکاؤنٹ بنائیں یا Login کریں</p>
+  <h2>Login / نیا اکاؤنٹ</h2>
 
-  <input type="email" id="email"
-         placeholder="اپنا Email لکھیے">
+  <input id="email" type="email" placeholder="اپنا Email لکھیے">
+  <input id="password" type="password" placeholder="Password لکھیے">
 
-  <input type="password" id="password"
-         placeholder="اپنا Password لکھیے">
+  <button onclick="register()">نیا اکاؤنٹ بنائیں</button>
+  <button onclick="login()">Login کریں</button>
 
-  <button onclick="registerUser()">نیا اکاؤنٹ بنائیں</button>
-
-  <button onclick="loginUser()">Login کریں</button>
-
-  <p id="message">خوش آمدید!</p>
-
-  <a class="back" href="index.html">← ویب سائٹ پر واپس جائیں</a>
-
+  <p id="message">اپنے اکاؤنٹ میں داخل ہوں۔</p>
+  <a href="index.html">واپس صفحۂ اول</a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL =
-"https://gmlhoawpcugpmtumxafj.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj";
-
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  "https://gmlhoawpcugpmtumxafj.supabase.co",
+  "sb_publishable_jaCqCkvMuWe9Y1-iH3CfA_hZ5KUXxj"
 );
 
 const message = document.getElementById("message");
 
-async function registerUser() {
+// Login کے بعد واپس اسی صفحے پر جائیں
+function goBack() {
+  const params = new URLSearchParams(window.location.search);
+  const redirect = params.get("redirect");
 
+  if (redirect === "index.html") {
+    window.location.href = "index.html";
+  } else {
+    window.location.href = "dashboard.html";
+  }
+}
+
+async function register() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  if (!email || !password) {
-    message.textContent = "Email اور Password لکھیے۔";
-    return;
-  }
-
-  if (password.length < 6) {
-    message.textContent = "Password کم از کم 6 حروف کا ہونا چاہیے۔";
+  if (!email || password.length < 6) {
+    message.textContent = "درست Email اور کم از کم 6 حروف کا Password لکھیے۔";
     return;
   }
 
   message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";
 
   const { data, error } = await db.auth.signUp({
-    email: email,
-    password: password
+    email,
+    password
   });
 
   if (error) {
-    message.textContent = error.message;
+    message.textContent = "غلطی: " + error.message;
     return;
   }
 
   if (data.session) {
-    window.location.href = "index.html";
+    goBack();
   } else {
     message.textContent =
-    "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر Login کریں۔";
+      "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر یہاں واپس آکر Login کریں۔";
   }
 }
 
-async function loginUser() {
-
+async function login() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -173,19 +127,18 @@ async function loginUser() {
 
   message.textContent = "Login ہو رہا ہے...";
 
-  const { data, error } = await db.auth.signInWithPassword({
-    email: email,
-    password: password
+  const { error } = await db.auth.signInWithPassword({
+    email,
+    password
   });
 
   if (error) {
-    message.textContent = error.message;
+    message.textContent = "غلطی: " + error.message;
     return;
   }
 
-  window.location.href = "index.html";
+  goBack();
 }
 </script>
-
 </body>
 </html>
