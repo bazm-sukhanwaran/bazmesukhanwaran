@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login | بزمِ سخنوران</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -15,6 +16,7 @@ body {
   color: #173a36;
   font-family: "Noto Nastaliq Urdu", serif;
 }
+
 .box {
   max-width: 430px;
   margin: 60px auto;
@@ -24,7 +26,11 @@ body {
   border-radius: 16px;
   text-align: center;
 }
-h1 { color: #073b35; }
+
+h1 {
+  color: #073b35;
+}
+
 input {
   display: block;
   width: 100%;
@@ -35,6 +41,7 @@ input {
   border-radius: 8px;
   font-size: 16px;
 }
+
 button {
   background: #0d5147;
   color: white;
@@ -46,99 +53,221 @@ button {
   font-family: inherit;
   font-size: 15px;
 }
-#message { overflow-wrap: anywhere; }
-a { color: #0d5147; }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#message {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: #0d5147;
+}
 </style>
 </head>
 
 <body>
+
 <div class="box">
+
   <h1>بزمِ سخنوران</h1>
   <h2>Login / نیا اکاؤنٹ</h2>
 
-  <input id="email" type="email" placeholder="اپنا Email لکھیے">
-  <input id="password" type="password" placeholder="Password لکھیے">
+  <input
+    id="email"
+    type="email"
+    placeholder="اپنا Email لکھیے"
+    autocomplete="email"
+  >
 
-  <button onclick="register()">نیا اکاؤنٹ بنائیں</button>
-  <button onclick="login()">Login کریں</button>
+  <input
+    id="password"
+    type="password"
+    placeholder="Password لکھیے"
+    autocomplete="current-password"
+  >
+
+  <button id="registerBtn" onclick="register()">
+    نیا اکاؤنٹ بنائیں
+  </button>
+
+  <button id="loginBtn" onclick="login()">
+    Login کریں
+  </button>
 
   <p id="message">اپنے اکاؤنٹ میں داخل ہوں۔</p>
+
   <a href="index.html">واپس صفحۂ اول</a>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+// Supabase کنکشن
+const SUPABASE_URL =
+  "https://gmlhoawpcugpmtumxafj.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj";
+
 const db = window.supabase.createClient(
-  "https://gmlhoawpcugpmtumxafj.supabase.co",
-  "sb_publishable_jaCqCkvMuWee9Y1-iH3CfA_hZ5KUXxj"
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
 const message = document.getElementById("message");
 
-// Login کے بعد واپس اسی صفحے پر جائیں
+// پیغام دکھانے کا فنکشن
+function showMessage(text) {
+  message.textContent = text;
+}
+
+// Login کے بعد ہوم پیج پر واپس جانا
 function goBack() {
-  const params = new URLSearchParams(window.location.search);
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
   const redirect = params.get("redirect");
 
+  // اگر قاری کلام بھیجنے کے لیے Login پر آیا تھا
   if (redirect === "index.html") {
-    window.location.href = "index.html";
+
+    const home = new URL(
+      "index.html",
+      window.location.href
+    );
+
+    home.searchParams.set("openForm", "1");
+    home.hash = "submit";
+
+    window.location.replace(home.href);
+
   } else {
-    window.location.href = "index.html";
+
+    // عام Login کے بعد ہوم پیج
+    const home = new URL(
+      "index.html",
+      window.location.href
+    );
+
+    window.location.replace(home.href);
   }
 }
 
+// نیا اکاؤنٹ بنانا
 async function register() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+
+  const email = document
+    .getElementById("email")
+    .value.trim();
+
+  const password = document
+    .getElementById("password")
+    .value;
 
   if (!email || password.length < 6) {
-    message.textContent = "درست Email اور کم از کم 6 حروف کا Password لکھیے۔";
+    showMessage(
+      "درست Email اور کم از کم 6 حروف کا Password لکھیے۔"
+    );
     return;
   }
 
-  message.textContent = "اکاؤنٹ بنایا جا رہا ہے...";
+  showMessage("اکاؤنٹ بنایا جا رہا ہے...");
 
-  const { data, error } = await db.auth.signUp({
-    email,
-    password
-  });
+  document.getElementById("registerBtn").disabled = true;
 
-  if (error) {
-    message.textContent = "غلطی: " + error.message;
-    return;
-  }
+  try {
 
-  if (data.session) {
-    goBack();
-  } else {
-    message.textContent =
-      "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر یہاں واپس آکر Login کریں۔";
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      showMessage("غلطی: " + error.message);
+      return;
+    }
+
+    if (data.session) {
+
+      showMessage("اکاؤنٹ بن گیا، ہوم پیج کھل رہا ہے...");
+      goBack();
+
+    } else {
+
+      showMessage(
+        "اکاؤنٹ بن گیا! اپنے Email میں تصدیقی لنک کھولیں، پھر یہاں واپس آکر Login کریں۔"
+      );
+    }
+
+  } catch (error) {
+
+    showMessage("خرابی: " + error.message);
+
+  } finally {
+
+    document.getElementById("registerBtn").disabled = false;
   }
 }
 
+// Login کرنا
 async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+
+  const email = document
+    .getElementById("email")
+    .value.trim();
+
+  const password = document
+    .getElementById("password")
+    .value;
 
   if (!email || !password) {
-    message.textContent = "Email اور Password لکھیے۔";
+    showMessage("Email اور Password لکھیے۔");
     return;
   }
 
-  message.textContent = "Login ہو رہا ہے...";
+  showMessage("Login ہو رہا ہے...");
 
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  document.getElementById("loginBtn").disabled = true;
 
-  if (error) {
-    message.textContent = "غلطی: " + error.message;
-    return;
+  try {
+
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) {
+      showMessage("غلطی: " + error.message);
+      return;
+    }
+
+    if (data.session) {
+
+      showMessage("Login کامیاب! ہوم پیج کھل رہا ہے...");
+      goBack();
+
+    }
+
+  } catch (error) {
+
+    showMessage("خرابی: " + error.message);
+
+  } finally {
+
+    document.getElementById("loginBtn").disabled = false;
   }
-
-  goBack();
 }
+
 </script>
+
 </body>
 </html>
