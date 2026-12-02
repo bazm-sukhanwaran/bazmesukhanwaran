@@ -795,5 +795,19 @@ ${data.poem}
   
   window.open(url, "_blank");  
 }  
+
+  window.addEventListener("load", async function() {
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  if (params.get("openForm") === "1") {
+
+    await openTakhleeq();
+
+  }
+
+});
 </script>  </body>  
 </html>  
